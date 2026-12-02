@@ -1,0 +1,40 @@
+---
+title: Opening-range-breakout bot
+summary: A TypeScript bot that trades SPY on a paper account. An exercise in scheduling, event handling and logging.
+order: 3
+year: "TODO"
+role: Side project
+stack: [TypeScript, Node, Alpaca API]
+label: paper trading / experimental
+---
+
+<Callout tone="warn">
+  This is an engineering project running against Alpaca's **paper trading** API. No real money is involved, and nothing here is financial advice.
+</Callout>
+
+## Problem
+
+Opening-range breakout is a simple rule: note the high and low of the first minutes after the open, then act if price breaks out of that range. The rule is simple; running it reliably every trading day is not. It has to wake up on time, handle market holidays and half days, react to a stream of events, and leave a log that explains every decision.
+
+## System
+
+<Diagram
+  title="Bot event loop"
+  nodes={[
+    { label: "Scheduler", note: "market calendar aware" },
+    { label: "Market data stream", note: "SPY bars over websocket" },
+    { label: "Strategy", note: "opening range → signal" },
+    { label: "Order manager", note: "Alpaca paper API" },
+    { label: "Log", note: "every decision, timestamped" },
+  ]}
+/>
+
+TODO: describe how the scheduler handles the market calendar, how reconnects work, and what the logs look like.
+
+## Stack
+
+TypeScript on Node, Alpaca's paper trading and market data APIs.
+
+## Outcome
+
+TODO: what the project taught you about event-driven code, testing against live data, and failure handling.

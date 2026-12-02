@@ -1,0 +1,37 @@
+---
+title: Media site migration to AWS
+summary: Moving 15+ local news sites to AWS behind CloudFront, and the QA process that kept them up.
+order: 2
+year: "TODO"
+role: QA lead
+stack: [WordPress, PHP, AWS, CloudFront]
+---
+
+<Callout>Placeholder write-up. Eric to refine with real numbers and details.</Callout>
+
+## Problem
+
+A network of 15+ local media sites ran on aging hosting. Each site had its own plugins, ad setup, redirects and quirks built up over years. They all needed to move to AWS without readers or advertisers noticing.
+
+## System
+
+<Diagram
+  title="Migration and QA flow"
+  nodes={[
+    { label: "Legacy host", note: "site, database, media" },
+    { label: "AWS staging", note: "migrated copy" },
+    { label: "QA pass", note: "checklist per site" },
+    { label: "DNS cutover", note: "one site at a time" },
+    { label: "CloudFront", note: "cached, live" },
+  ]}
+/>
+
+TODO: describe the QA checklist. Candidate areas: redirects and canonical URLs, cache behavior for logged-in vs anonymous users, ad slots, feeds, search, forms, image paths.
+
+## Stack
+
+WordPress and PHP, AWS, CloudFront in front of the sites.
+
+## Outcome
+
+TODO: how many sites, over what timeline, and lessons learned.

@@ -1,0 +1,43 @@
+---
+title: Big Sky Property Management
+summary: Contractors text a photo of an invoice; it lands in the CMS, ready for review.
+order: 1
+year: "TODO"
+role: Design, build and hosting
+url: https://bigskypm.com
+stack: [Next.js, TypeScript, Twilio, Sanity, Vercel]
+---
+
+<Callout>Placeholder write-up. Eric to refine with real numbers and details.</Callout>
+
+## Problem
+
+Maintenance contractors send invoices however they like: email, paper, a photo in a text thread. Someone in the office then retypes them. Invoices go missing, get paid twice, or sit for weeks before anyone sees them.
+
+## System
+
+Contractors already have a phone and already send photos. So the intake is a phone number: text a picture of the invoice to it, and it shows up in the CMS as a draft waiting for review.
+
+<Diagram
+  title="Invoice intake pipeline"
+  nodes={[
+    { label: "SMS / MMS", note: "contractor texts an invoice photo" },
+    { label: "Twilio webhook", note: "signed POST per message" },
+    { label: "Next.js API route", note: "verify signature, fetch media" },
+    { label: "Sanity", note: "image asset + draft invoice doc" },
+    { label: "Review UI", note: "office approves or rejects" },
+  ]}
+/>
+
+- The API route verifies the Twilio signature before doing anything else.
+- Media is pulled from Twilio and uploaded to Sanity as an asset, then a draft `invoice` document references it along with the sender's number and a timestamp.
+- The sender's number is matched to a known contractor; unknown numbers get flagged rather than dropped.
+- The contractor gets a confirmation text so they know it arrived.
+
+## Stack
+
+Next.js (App Router) and TypeScript on Vercel, Twilio Programmable Messaging, Sanity for content and the review workflow. The public marketing site at [bigskypm.com](https://bigskypm.com) lives in the same Next.js app.
+
+## Outcome
+
+TODO: what changed for the office. Time saved per invoice, how many come in this way, anything that went wrong and how it was fixed.
