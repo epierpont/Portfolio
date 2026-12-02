@@ -78,8 +78,9 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" pre
 <use href="#c" transform="translate(22 19)" stroke-opacity=".06" stroke-dasharray="1 8"/>
 <use href="#c" stroke-opacity=".30" stroke-width="1"/>
 </g>
-<circle cx="${pX}" cy="${pY}" r="3.5" fill="#4fd1a5" fill-opacity=".75"/>
-<circle cx="${pX}" cy="${pY}" r="10" fill="none" stroke="#4fd1a5" stroke-opacity=".35"/>
+<circle cx="${pX}" cy="${pY}" r="18" fill="#4fd1a5" fill-opacity=".12"/>
+<circle cx="${pX}" cy="${pY}" r="10" fill="none" stroke="#4fd1a5" stroke-opacity=".8" stroke-width="1.5"/>
+<circle cx="${pX}" cy="${pY}" r="4" fill="#4fd1a5"/>
 </svg>
 `;
 writeFileSync(out, svg);
