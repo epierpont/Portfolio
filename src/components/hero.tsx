@@ -1,5 +1,6 @@
 import { siteConfig } from "@config";
 import { introScript, Pipeline } from "@/components/pipeline";
+import { Portrait } from "@/components/portrait";
 import { StatusBadge } from "@/components/status-badge";
 
 const cta =
@@ -14,16 +15,21 @@ export function Hero() {
       <Pipeline />
 
       <div className="mt-12 sm:mt-14">
-        <div data-reveal="rise">
-          <StatusBadge />
+        <div className="flex items-center gap-5 sm:gap-7">
+          <Portrait />
+          <div className="min-w-0">
+            <div data-reveal="rise">
+              <StatusBadge />
+            </div>
+            <h1
+              id="hero-name"
+              data-reveal="dim"
+              className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl"
+            >
+              {siteConfig.name}
+            </h1>
+          </div>
         </div>
-        <h1
-          id="hero-name"
-          data-reveal="dim"
-          className="mt-5 text-4xl font-semibold tracking-tight text-white sm:text-5xl"
-        >
-          {siteConfig.name}
-        </h1>
         <p data-reveal="dim" className="mt-4 max-w-[38rem] text-lg leading-relaxed text-text sm:text-xl">
           {siteConfig.tagline}
         </p>

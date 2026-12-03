@@ -69,6 +69,25 @@ html[data-intro] [data-reveal="dim"] {
   opacity: 0.14;
 }
 
+/* Portrait: duotone during the intro, full colour once live. */
+.portrait-tone {
+  opacity: 0;
+}
+html[data-intro] .portrait-tone {
+  opacity: 1;
+}
+html[data-intro] .portrait-img {
+  filter: grayscale(1) contrast(1.15);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-tone,
+  .portrait-img {
+    transition:
+      opacity 1100ms ease 150ms,
+      filter 1100ms ease 150ms;
+  }
+}
+
 .leader-run {
   transform-origin: left;
   animation: leader 520ms linear both;
